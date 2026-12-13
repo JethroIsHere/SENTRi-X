@@ -2,9 +2,11 @@
 
 West Visayas State University, College of Information and Communications Technology · BS Computer Science · 19 November 2026
 
-The post-defense manuscript refers to the appendices by letter. The [project Gantt chart](project-schedule.md) gives the planned schedule for Chapter 3. [Appendix G](G-model-results.md) contains the detailed results behind Table 13.
+This repository accompanies manuscript **Appendix F — Supplementary Materials**. The [project Gantt chart](project-schedule.md) shows the original schedule and the defense and manuscript milestones. The [tested source code](https://github.com/JethroIsHere/SENTRi-X/tree/55f4def5c1a715b47f550d5a256dc0058774280e) and [selected excerpts](key-excerpts.md) accompany the implementation discussion. The letters (manuscript Appendices A–D), Certificate of Bookbinding (E), and final Disclaimer belong to the manuscript.
 
-| Appendix | Contents |
+The letters in the index below identify **files within the supplement**, not additional manuscript appendices. For example, supplement G contains the detailed results behind Table 13.
+
+| Supplement file | Contents |
 | --- | --- |
 | A | [Expert review instrument](A-expert-instrument.md) |
 | B | [Student dashboard instrument](B-student-instrument.md) |
@@ -18,4 +20,4 @@ The [tested source at the exact commit cited in manuscript reference 59](https:/
 
 [Key implementation excerpts](key-excerpts.md)
 
-[Download the 19 November release (ZIP)](https://github.com/JethroIsHere/SENTRi-X/releases/download/thesis-rev4/SENTRiX_Rev4_Supplement.zip). The release contains the original schedule as date ranges. The Gantt chart above uses the same 14 activities and dates.
+[Download the 19 November release (ZIP)](https://github.com/JethroIsHere/SENTRi-X/releases/download/thesis-rev4/SENTRiX_Rev4_Supplement.zip). The release contains the original schedule as date ranges. The original plan in the linked Gantt chart retains those 14 activities and dates.
