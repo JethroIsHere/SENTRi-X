@@ -2,6 +2,16 @@
 
 **December 2025 to December 2026 · Chapter 3, Methodology**
 
+## Final defense and manuscript milestones
+
+| Activity | Oct 2026 | Nov 2026 | Dec 2026 |
+| --- | --- | --- | --- |
+| Final defense | Held on 22 October | | |
+| Post-defense revisions and evaluation | | Compiled expert and student responses; revised the manuscript | Prepared the December manuscript |
+| Manuscript deadline | | | Due 15 December |
+
+## Original project schedule
+
 The chart follows the plan prepared on 12 October 2026. Each filled square marks a scheduled month, including the start and end months. The leftmost December is in 2025; January through December are in 2026.
 
 | Research activity | Dec ’25 | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec ’26 |
@@ -21,7 +31,6 @@ The chart follows the plan prepared on 12 October 2026. Each filled square marks
 | Manuscript correction and editor review |  |  |  |  |  |  |  |  |  |  | ■ | ■ |  |
 | Final revisions and defense preparation |  |  |  |  |  |  |  |  |  |  |  | ■ | ■ |
 
-**Recorded milestones.** The group defended the thesis on 22 October 2026. The researchers compiled the final evaluation responses in November. The chart preserves the original plan, including the dates originally allocated for defense preparation.
 
 ## Scheduled periods
 
