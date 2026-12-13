@@ -1,4 +1,4 @@
-# Appendix E — Implementation and evidence verification
+# Implementation and evidence verification
 
 | Component | Recorded implementation or evidence source |
 | --- | --- |

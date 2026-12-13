@@ -1,4 +1,4 @@
-# Appendix G — Model results and implementation details
+# Model results and implementation details
 
 Chapter 4 compares Random Forest, 1D CNN, and equal-weight Hybrid within each test set. The archived zero-shot experiment used a different protocol and must not be treated as a matched baseline for target adaptation. Laboratory counts are unscored.
 
@@ -80,4 +80,4 @@ Each PDF is bookmarked by figure. Rev4 figure numbers are printed above the orig
 - [Figures G47–G65: Laboratory observation figures](https://github.com/JethroIsHere/SENTRi-X/releases/download/thesis-rev4/G47-G65.pdf)
 - [Figures G66–G73: Selected implementation excerpts](https://github.com/JethroIsHere/SENTRi-X/releases/download/thesis-rev4/G66-G73.pdf)
 
-[Key source excerpts at the tested revision](key-excerpts.md)
+[Key source excerpts at the tested revision](appendices/01-source-code.md)

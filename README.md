@@ -1,23 +1,18 @@
 # SENTRi-X thesis supplementary materials · Revision 4
 
-West Visayas State University, College of Information and Communications Technology · BS Computer Science · 19 November 2026
+West Visayas State University, College of Information and Communications Technology · BS Computer Science
 
-This repository accompanies manuscript **Appendix F — Supplementary Materials**. The [project Gantt chart](project-schedule.md) shows the original schedule and the defense and manuscript milestones. The [tested source code](https://github.com/JethroIsHere/SENTRi-X/tree/55f4def5c1a715b47f550d5a256dc0058774280e) and [selected excerpts](key-excerpts.md) accompany the implementation discussion. The letters (manuscript Appendices A–D), Certificate of Bookbinding (E), and final Disclaimer belong to the manuscript.
+This is the repository linked from Appendix F of the manuscript. The formal letters and the Certificate of Bookbinding belong to the manuscript.
 
-The letters in the index below identify **files within the supplement**, not additional manuscript appendices. For example, supplement G contains the detailed results behind Table 13.
+## Project schedule and research evidence
 
-| Supplement file | Contents |
-| --- | --- |
-| A | [Expert review instrument](A-expert-instrument.md) |
-| B | [Student dashboard instrument](B-student-instrument.md) |
-| C | [Evaluator rating summaries](C-evaluation.md) |
-| D | [Recorded laboratory observations](D-lab-observations.md) |
-| E | [Implementation and evidence verification](E-verification.md) |
-| F | [Academic attribution and disclaimer](F-disclaimer.md) |
-| G | [Model results, figures and implementation excerpts](G-model-results.md) |
+- [Project Gantt chart](project-schedule.md): December 2025 through December 2026, with the defense date and manuscript deadline distinguished from the original plan.
+- [Model results and supporting figures](model-results.md): tables, confusion matrices and laboratory figures supporting Chapter 4.
+- [Implementation and evidence verification](verification.md).
+- Evaluator rating distributions: [expert items](data/expert-item-distributions.csv) and [student items](data/student-item-distributions.csv).
+- [Laboratory observations](data/lab-observations.csv): the 43 recorded runs are separate from the scored demonstration.
 
-The [tested source at the exact commit cited in manuscript reference 59](https://github.com/JethroIsHere/SENTRi-X/tree/55f4def5c1a715b47f550d5a256dc0058774280e) is kept separate from this later documentation snapshot. Six experts and nine students completed separate questionnaires. Only aggregate rating distributions are public. No participant-level records or signed administrative documents are included.
+## Appendices
 
-[Key implementation excerpts](key-excerpts.md)
-
-[Download the 19 November release (ZIP)](https://github.com/JethroIsHere/SENTRi-X/releases/download/thesis-rev4/SENTRiX_Rev4_Supplement.zip). The release contains the original schedule as date ranges. The original plan in the linked Gantt chart retains those 14 activities and dates.
+1. [Source Code](appendices/01-source-code.md)
+2. [Disclaimer](appendices/02-disclaimer.md)
