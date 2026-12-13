@@ -10,18 +10,16 @@ SENTRi-X is an adaptive, Explainable AI (XAI)-powered Intrusion Detection System
 
 * **Omni Global & Domain-Specialist Defense Modes:** Hot-switch live between the unified **Omni Global** model (trained across ToN-IoT, BoT-IoT, and CIC-IDS2017) and domain-specific specialists (`ton_iot`, `bot_iot`, `cic_ids2017`) across **Hybrid (RF + CNN)**, **RF-only**, and **1D CNN-only** execution modes.
 * **Transparent XAI with Surrogate Provenance Disclosure:**
-  * Generates dynamic per-flow **TreeSHAP** values, **Local LIME** surrogate weights, and plain-English **RIPPER** security assessments.
+  * In the thesis evaluation, TreeSHAP and LIME explained the Random Forest component. RIPPER was experimental. These explanations do not cover the CNN or the full hybrid decision.
   * Includes an explicit **Amber Provenance Disclosure** in `1D CNN-only` mode so operators know feature attributions are computed by the companion RF explainer rather than misattributed to the CNN.
 * **Real-Time Inference Latency & Hardware Telemetry:**
-  * Tracks and displays live per-flow inference latency (`last` and rolling `avg`, ~312 ms on CPU).
-  * Reports honest hardware telemetry for both the **Backend Host** (CPU %, RAM GiB, explicit GPU/CUDA state) and the **Raspberry Pi Edge Sensor** (`sensor_cpu_usage` and `sensor_memory_usage` via live heartbeats).
-* **Hardened Raspberry Pi Edge Sensor (`edge/sentrix_sensor.py`):**
-  * Captures live network flows on `eth0` with IP-layer (`L3`) byte parity matching the `sentrix_ml` training distribution.
-  * Dynamically syncs the monitored IoT device MAC allowlist from the dashboard (`/api/monitored-devices`) and filters out administrative SSH (`port 22`) and backend API (`port 8000`) traffic at both the BPF kernel filter and packet-processing layers.
+  * Displays the last inference time and a rolling average. Dashboard readings are snapshots, not measurements of end-to-end detection latency.
+  * Displays host and Raspberry Pi telemetry. These are separate measurements and should not be interpreted as model-specific resource use.
+* **Raspberry Pi edge sensor:**
+  * The sensor prepares flow features for the backend. Differences between live and dataset features are discussed in the thesis.
 * **Rich Threat Log Export (CSV, JSON, & PDF):**
   * Export filtered threat logs and malicious flow records complete with XAI narratives, TreeSHAP/LIME attributions, and model metadata in **CSV**, **JSON**, or formatted **PDF** reports.
-* **Choreographed Live Demo & Scored Hardware TestKit (`attack_scripts/TestKit/`):**
-  * Includes an automated, hands-free 3-Act live defense demonstration (`run_live_demo.py`) and a formal 6-trial scored evaluation suite (`run_scored_protocol.py`) with cryptographic manifest hashing and packet/flow audit logs.
+* **Laboratory evaluation:** The demonstration record and the earlier observation matrix have different scoring criteria. See the results below.
 
 ---
 
@@ -37,60 +35,49 @@ SENTRi-X is an adaptive, Explainable AI (XAI)-powered Intrusion Detection System
 
 ---
 
-## 📊 Verified Evaluation Metrics
+## Thesis evaluation and supplementary materials
 
-### 1. Offline Hold-Out Benchmark (`sentrix_ml` Pipeline)
-Evaluated on strictly held-out test splits using the canonical 28-feature schema:
+[Rev4 appendix index](https://github.com/JethroIsHere/SENTRi-X/tree/5df89e795c21ea9965067eddb9600f31895b8be0) · [Gantt chart](https://github.com/JethroIsHere/SENTRi-X/blob/5df89e795c21ea9965067eddb9600f31895b8be0/project-schedule.md) · [Archived figure PDFs and ZIP](https://github.com/JethroIsHere/SENTRi-X/releases/tag/thesis-rev4) · [Tested implementation](https://github.com/JethroIsHere/SENTRi-X/tree/55f4def5c1a715b47f550d5a256dc0058774280e)
 
-| Dataset Domain | Mode | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Omni (Combined Hold-Out)** | Hybrid (RF + CNN) | **97.16%** | **99.85%** | **96.18%** | **97.98%** | **99.91%** |
-| **ToN-IoT** | Hybrid (RF + CNN) | **99.80%** | **99.82%** | **99.78%** | **99.80%** | **99.98%** |
-| **BoT-IoT** | Hybrid (RF + CNN) | **99.80%** | **99.85%** | **99.70%** | **99.70%** | **99.95%** |
-| **CIC-IDS2017** | Hybrid (RF + CNN) | **98.14%** | **98.40%** | **97.90%** | **98.15%** | **99.72%** |
+### Offline results (Chapter 4, Table 13)
 
-### 2. Live Physical Testbed Demonstration (`SCORED-*` Protocol)
-Executed on the physical hardware testbed (Laptop Attacker/Backend + Raspberry Pi 3B+ Edge Sensor & Target Node):
-* **Attack Recall (S1 TCP Port Scan & S2 HTTP Credential Probing):** **100% (4 / 4 attack trials detected in-window)** with a mean time-to-first-detection of **3.5 seconds** (sub-second `0.06s–0.07s` on warm flows).
-* See [HOW_TO_RUN_DEMO.md](HOW_TO_RUN_DEMO.md) and [SCORED_DEMO_PROTOCOL.md](attack_scripts/TestKit/SCORED_DEMO_PROTOCOL.md) for the complete trial table and audit notes.
+Each cell reports **accuracy / macro F1**. The dataset links open the saved evaluation files. Macro F1 gives equal weight to the Normal and Attack classes; it is the mean of their F1 scores, not the F1 score for Attack alone.
+
+| Holdout | Flows | Random Forest | 1D CNN | Equal-weight hybrid |
+| :--- | ---: | ---: | ---: | ---: |
+| [ToN-IoT](models/candidates/ton_iot_v2/evaluation_metrics.json) | 9,962 | 97.7615% / 0.8687 | 95.5431% / 0.7871 | 97.6611% / 0.8654 |
+| [BoT-IoT](models/candidates/bot_iot_v2/evaluation_metrics.json) | 40,000 | 99.6150% / 0.9142 | 99.1350% / 0.8414 | 99.5475% / 0.9027 |
+| [CIC-IDS2017](models/candidates/cic_ids2017_v2/evaluation_metrics.json) | 38,795 | 98.8916% / 0.9816 | 91.8598% / 0.8433 | 98.8323% / 0.9804 |
+| [Omni](models/candidates/omni_v2/evaluation_metrics.json) | 17,842 | 99.4227% / 0.9929 | 92.7026% / 0.9160 | 97.1640% / 0.9661 |
+
+Random Forest led on both measures in all four holdouts. BoT-IoT and CIC-IDS2017 used separately adapted models. The pooled Omni holdout includes domains seen in training. [Appendix G](https://github.com/JethroIsHere/SENTRi-X/blob/5df89e795c21ea9965067eddb9600f31895b8be0/G-model-results.md) separates these results from the earlier zero-shot experiment.
+
+### Hardware observations and demonstration
+
+The original [43 laboratory observations](https://github.com/JethroIsHere/SENTRi-X/blob/5df89e795c21ea9965067eddb9600f31895b8be0/D-lab-observations.md) remain unscored. In a separate demonstration on 21 October 2026, alerts appeared in all four attack windows and in **both** passive windows. Those six observations do not establish field accuracy, a false-positive rate, or a latency benchmark.
+
+### Prototype evaluation
+
+[Appendix C](https://github.com/JethroIsHere/SENTRi-X/blob/5df89e795c21ea9965067eddb9600f31895b8be0/C-evaluation.md) reports the responses of six expert reviewers and nine students separately. Their ratings describe the demonstrated prototype and dashboard experience, not model accuracy.
 
 ---
 
-## 💻 Quick Start: Running the Live Hardware Demo
+## 💻 Local dashboard quick start
 
-For the complete step-by-step hardware guide and panel talking points, see **[HOW_TO_RUN_DEMO.md](HOW_TO_RUN_DEMO.md)**.
+Follow the environment setup below first. From the repository root, start the FastAPI service in a Linux or WSL terminal:
 
-### Step 1: Start the FastAPI Backend (WSL2 Ubuntu)
 ```bash
-cd /mnt/c/Users/LENOVO/SENTRi-X
 bash backend/start_backend.sh
 ```
-Verify backend health from PowerShell:
-```powershell
-curl.exe http://127.0.0.1:8000/api/status
-```
 
-### Step 2: Start the React Frontend Dashboard (Windows PowerShell)
-```powershell
-cd C:\Users\LENOVO\SENTRi-X\frontend
+In another terminal, start the React dashboard:
+
+```bash
+cd frontend
 npm run dev
 ```
-Open **[http://localhost:5173](http://localhost:5173)** in your browser.
 
-### Step 3: Start the Edge Sensor on the Raspberry Pi
-SSH into the Raspberry Pi (`ssh raspy3@192.168.254.184`) and run:
-```bash
-sudo python ~/sentrix_sensor.py
-```
-*(Optional: To run an open HTTP listener on port `8088` on the Pi for S2 HTTP probes, run `python3 -m http.server 8088 --bind 192.168.254.184` in another Pi terminal).*
-
-### Step 4: Run the Choreographed Live Attack Demonstration (Windows PowerShell)
-Run the automated 3-Act demonstration covering all datasets (`omni`, `ton_iot`, `bot_iot`), engine modes (`hybrid`, `cnn`), real-time latency, and XAI provenance:
-```powershell
-cd C:\Users\LENOVO\SENTRi-X\attack_scripts\TestKit
-python run_live_demo.py
-```
-*(Pass `--manual` if you prefer to pause and press Enter between acts).*
+Open the local address printed by Vite. For hardware configuration, use the project's separate lab documentation. The offline tables above can be checked directly from the linked evaluation files without connecting a sensor.
 
 ---
 
@@ -100,12 +87,11 @@ python run_live_demo.py
 SENTRi-X/
 ├── backend/                  # FastAPI inference engine, TreeSHAP/LIME XAI, PDF/CSV/JSON export
 ├── frontend/                 # React + Vite real-time threat monitoring dashboard
-├── edge/                     # Raspberry Pi Scapy flow sensor (sentrix_sensor.py)
+├── edge/                     # Raspberry Pi sensing component
 ├── sentrix_ml/               # Canonical 28-feature training, scaling & evaluation pipeline
 ├── models/                   # Trained RF (.joblib), 1D CNN (.keras/.h5) & StandardScaler artifacts
-├── attack_scripts/TestKit/   # Controlled lab evaluation kit, 3-Act live demo & scored protocol
 ├── screenshots/              # Dashboard UI screenshots
-└── HOW_TO_RUN_DEMO.md        # Complete live hardware testbed guide & defense talking points
+└── HOW_TO_RUN_DEMO.md        # Separate lab documentation
 ```
 
 ---
