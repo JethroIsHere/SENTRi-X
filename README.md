@@ -2,7 +2,7 @@
 
 West Visayas State University, College of Information and Communications Technology · BS Computer Science
 
-This is the repository linked from Appendix F of the manuscript. The formal letters and the Certificate of Bookbinding belong to the manuscript.
+This is the repository linked from Appendix F of the manuscript. The formal letters, Certificate of Bookbinding and final disclaimer belong to the manuscript.
 
 ## Project schedule and research evidence
 
@@ -15,4 +15,4 @@ This is the repository linked from Appendix F of the manuscript. The formal lett
 ## Appendices
 
 1. [Source Code](appendices/01-source-code.md)
-2. [Disclaimer](appendices/02-disclaimer.md)
+2. [Questionnaires](appendices/02-questionnaires.md) — blank expert and student instruments.
